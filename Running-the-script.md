@@ -22,18 +22,19 @@ You can find a description of each option bellow.
 
 ### INPUT
 
-`-R1 READ1_PATH, --read1 READ1_PATH`
 
 [Required] The path of read1 in a gz format.
 
-`-R2 READ2_PATH, --read2 READ2_PATH`
+`-R1 READ1_PATH, --read1 READ1_PATH`
 
 [Required] The path of read2 in a gz format.
 
-`-t TAGS, --tags TAGS`
+`-R2 READ2_PATH, --read2 READ2_PATH`
 
 [Required] The path to the csv file containing the TAGS barcodes as well as their respective names.
                  
+`-t TAGS, --tags TAGS`
+
 Example of TAG file structure:
 ```                        
 ATGCGA,First_tag_name
@@ -80,7 +81,7 @@ Example:
 `"^[ATGC]{6}[TGC][A]{6,}"`
 
 This will look at Read2 and look for this following structure:
-
+-----------------------
 `^` Start of the read.
 
 `[ATGC]{6}` Look for any 6 base sequence that have an A, T, C or G. This will be the TAG barcoding
@@ -88,7 +89,7 @@ This will look at Read2 and look for this following structure:
 `[TGC]` Look for one base of T, G or C. This base is important because it ensures we don't have the start of the polyA tail
 
 `[A]{7,}` Look for a sequence of 7 or more of base A. This is the polyA tail that we expect at the end of the TAG.
-
+-------------
 
 `-hd HAMMING_THRESH, --hamming-distance HAMMING_THRESH`
 Maximum hamming distance allowed. This allows to catch TAG that might have `HAMMING_THRESH` error compared to the real read.
@@ -97,6 +98,7 @@ Example:
 If we have this kind of TAG barcode:
 
 `ATGCCAG`
+
 The script will be looking for ATGCCAGAAAAAAA--A
 
 A `HAMMING_TRESH` of 1 will allow barcodes such as `ATGTCAG`, having one mismatch to be counted.

@@ -42,7 +42,7 @@ GTCATG,Second_tag_name
 ```
 
 
-###BARCODING
+### BARCODING
 
 Positions of the cellular and UMI barcodes.
 
@@ -100,7 +100,7 @@ If we have this kind of TAG barcode:
 
 The script will be looking for ATGCCAGAAAAAAA--A
 
-A `HAMMING_TRESH` of 1 will allow barcodes such as `ATGTCAG`, having one mismatch to be counted.
+A `HAMMING_TRESH` of 1 will allow barcodes such as `ATGTCAG`, having one mismatch to be counted as valid.
 
 There is a sanity check when for the `HAMMING_TRESH` value chosen to be sure you are not allowing too many mismatches and confuse your TAGS. This is only the case on TAGS. Mismatches on cell or UMI barcodes are discarded.
 

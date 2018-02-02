@@ -39,4 +39,4 @@ conda env create --name CITE-seq-Count --file environment.yaml
  
 You can now run the script
 
-[Complete the config.yaml](https://github.com/Hoohm/dropSeqPipe/wiki/Create-config-files) with the missing information
+[Run the script](https://github.com/Hoohm/CITE-seq-Count/wiki/Running-the-script) with the missing information

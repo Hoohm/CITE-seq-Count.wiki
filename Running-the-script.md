@@ -81,7 +81,7 @@ Example:
 `"^[ATGC]{6}[TGC][A]{6,}"`
 
 This will look at Read2 and look for this following structure:
------------------------
+
 `^` Start of the read.
 
 `[ATGC]{6}` Look for any 6 base sequence that have an A, T, C or G. This will be the TAG barcoding
@@ -89,7 +89,6 @@ This will look at Read2 and look for this following structure:
 `[TGC]` Look for one base of T, G or C. This base is important because it ensures we don't have the start of the polyA tail
 
 `[A]{7,}` Look for a sequence of 7 or more of base A. This is the polyA tail that we expect at the end of the TAG.
--------------
 
 `-hd HAMMING_THRESH, --hamming-distance HAMMING_THRESH`
 Maximum hamming distance allowed. This allows to catch TAG that might have `HAMMING_THRESH` error compared to the real read.
@@ -109,13 +108,13 @@ There is a sanity check when for the `HAMMING_TRESH` value chosen to be sure you
 ### OUTPUT
 You have to choose either the number of cells you expect or give it a list of cell barcodes to retrieve.
 
-`-cells CELLS, --expected_cells CELLS`
-
 Number of expected cells from your run. This will reduce the size of the output matrix. It will catch 30% more than what you give to be sure to catch all cells.
 
-`-wl WHITELIST, --whitelist WHITELIST`
+`-cells CELLS, --expected_cells CELLS`
 
 Path to a txt file containning a whitelist of barcodes with no header.
+
+`-wl WHITELIST, --whitelist WHITELIST`
 
 Example:
 ```
@@ -124,15 +123,16 @@ GCTAGTCAGGAT
 CGACTGCTAACG
 ```
 
-`-o OUTFILE, --output OUTFILE`
-
 Path to the result matrix.
+
+`-o OUTFILE, --output OUTFILE`
 
 Cell barcodes as columns and tags as rows.
 
 
 ### OPTIONAL
 
+Select first N reads to run on instead of all. This is usefull when trying to test out a regex pattern to be sure it's written properly before running the whole dataset.
+
 `-n FIRST_N, --first_n FIRST_N`
 
-Select first N reads to run on instead of all. This is usefull when trying to test out a regex pattern to be sure it's written properly before running the whole dataset.

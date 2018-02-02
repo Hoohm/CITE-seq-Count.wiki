@@ -18,19 +18,14 @@ curl https://repo.continuum.io/miniconda/Miniconda3-latest-MacOSX-x86_64.sh -o M
 bash Miniconda3-latest-MacOSX-x86_64.sh
 ```
 
-### Step 2: Download and unzip Drop-seq-tools1.13
-
-[Drop-seq-tools1.13](http://mccarrolllab.com/download/1276/)
-
-
-### Step 3: Clone the repo
+### Step 2: Clone the repo
 
 Clone the worflow to the folder where you run your pipelines
 ```
 git clone https://github.com/Hoohm/CITE-seq-Count.git
 ```
 
-### Step 4: Create an environment based on environment.yaml
+### Step 3: Create an environment based on environment.yaml
 
 ```
 cd CITE-seq-Count

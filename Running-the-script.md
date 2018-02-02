@@ -1,9 +1,9 @@
 How to use it
 ---------------------
 
-If you used miniconda for installation:
+Only if you used miniconda for installation: `source activate CITE-seq-Count`
 
-`source activate CITE-seq-Count`
+Then run the script:
 
 `python path/to/CITE-seq-Count/CITE-seq-count.py -R1 TAGS_R1.fastq.gz -R2 TAGS_R2.fastq.gz -t TAG_LIST.csv -cbf X1 -cbl X2 -umif Y1 -umil Y2 -tr "REGEX" -hd 1 -o Result.tsv -wl Barcode_whitelist.txt`
 

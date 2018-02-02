@@ -32,6 +32,15 @@ cd CITE-seq-Count
 conda env create --name CITE-seq-Count --file environment.yaml
 ```
  
+Without miniconda
+-----------------------
+
+```
+pip install pandas
+pip install python-levenshtein
+```
+
+
 You can now run the script
 
 [Run the script](https://github.com/Hoohm/CITE-seq-Count/wiki/Running-the-script) with the missing information

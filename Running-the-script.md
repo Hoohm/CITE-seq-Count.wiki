@@ -1,0 +1,117 @@
+How to use it
+---------------------
+
+If you used miniconda for installation:
+`source activate CITE-seq-Count`
+`python path/to/CITE-seq-Count/CITE-seq-count.py -R1 TAGS_R1.fastq.gz -R2 TAGS_R2.fastq.gz -t TAG_LIST.csv -cbf X1 -cbl X2 -umif Y1 -umil Y2 -tr "REGEX" -hd 1 -o Result.tsv -wl Barcode_whitelist.txt`
+
+The script is going to count the number of reads linked to a TAG from your CITE-Seq experiment.
+
+Please use the `-n` option on a few reads before running the whole data. You can check that your REGEX is working properly.
+
+You can always get a quick look at the options running the command `python CITE-seq-Count.py`. This will print to std the list of arguments and their usage.
+
+Here is an image quickly explaining the expected structure of read1 and read2 from the sequencer.
+![Knee plot](images/read_structure.png)
+
+
+Options
+--------------------------
+You can find a description of each option bellow.
+
+### INPUT
+
+`-R1 READ1_PATH, --read1 READ1_PATH`
+[Required] The path of read1 in a gz format.
+
+`-R2 READ2_PATH, --read2 READ2_PATH`
+[Required] The path of read2 in a gz format.
+
+`-t TAGS, --tags TAGS`
+[Required] The path to the csv file containing the TAGS barcodes as well as their respective names.
+                 
+Example of TAG file structure:
+```                        
+ATGCGA,First_tag_name
+GTCATG,Second_tag_name
+```
+
+
+###BARCODING
+
+Positions of the cellular and UMI barcodes.
+
+`-cbf CB_FIRST, --cell_barcode_first_base CB_FIRST`
+[Required] Postion of the first base of your cell barcode
+
+`-cbl CB_LAST, --cell_barcode_last_base CB_LAST`
+[Required] Postion of the last base of your cell barcode
+
+`-umif UMI_FIRST, --umi_first_base UMI_FIRST`
+[Required] Postion of the first base of your UMI
+
+`-umil UMI_LAST, --umi_last_base UMI_LAST`
+[Required] Postion of the last base of your UMI
+
+Example:
+Barcodes from 1 to 16 and UMI from 17 to 26, then this is the input you need:
+
+`-cbf 1 -cbl 16 -umif 17 -umil 26`
+
+
+### FILTERING
+
+
+Filtering for structure of the TAGS as well as maximum hamming distance.
+
+`-tr TAG_REGEX, --TAG_regex TAG_REGEX`
+[Required] The regex that will be used to validate a tag structure. Must be given in regex syntax.
+
+Example:
+`"^[ATGC]{6}[TGC][A]{6,}"`
+
+This will look at Read2 and look for this following structure:
+`^` Start of the read.
+`[ATGC]{6}` Look for any 6 base sequence that have an A, T, C or G. This will be the TAG barcoding
+`[TGC]` Look for one base of T, G or C. This base is important because it ensures we don't have the start of the polyA tail
+`[A]{7,}` Look for a sequence of 7 or more of base A. This is the polyA tail that we expect at the end of the TAG.
+
+
+`-hd HAMMING_THRESH, --hamming-distance HAMMING_THRESH`
+Maximum hamming distance allowed. This allows to catch TAG that might have `HAMMING_THRESH` error compared to the real read.
+Example:
+
+If we have this kind of TAG barcode:
+`ATGCCAG`
+The script will be looking for ATGCCAGAAAAAAA--A
+A `HAMMING_TRESH` of 1 will allow barcodes such as `ATGTCAG`, having one mismatch to be counted.
+
+There is a sanity check when for the `HAMMING_TRESH` value chosen to be sure you are not allowing too many mismatches and confuse your TAGS. This is only the case on TAGS. Mismatches on cell or UMI barcodes are discarded.
+
+
+### OUTPUT
+You have to choose either the number of cells you expect or give it a list of cell barcodes to retrieve.
+
+`-cells CELLS, --expected_cells CELLS`
+Number of expected cells from your run. This will reduce the size of the output matrix. It will catch 30% more than what you give to be sure to catch all cells.
+
+`-wl WHITELIST, --whitelist WHITELIST`
+Path to a txt file containning a whitelist of barcodes with no header.
+
+Example:
+```
+ATGCTAGTGCTA
+GCTAGTCAGGAT
+CGACTGCTAACG
+```
+
+`-o OUTFILE, --output OUTFILE`
+Path to the result matrix.
+
+Cell barcodes as columns and tags as rows.
+
+
+### OPTIONAL
+
+`-n FIRST_N, --first_n FIRST_N`
+Select first N reads to run on instead of all. This is usefull when trying to test out a regex pattern to be sure it's written properly before running the whole dataset.

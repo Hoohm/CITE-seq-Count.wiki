@@ -4,9 +4,10 @@ How to use it
 If you used miniconda for installation:
 
 `source activate CITE-seq-Count`
+
 `python path/to/CITE-seq-Count/CITE-seq-count.py -R1 TAGS_R1.fastq.gz -R2 TAGS_R2.fastq.gz -t TAG_LIST.csv -cbf X1 -cbl X2 -umif Y1 -umil Y2 -tr "REGEX" -hd 1 -o Result.tsv -wl Barcode_whitelist.txt`
 
-The script is going to count the number of reads linked to a TAG from your CITE-Seq experiment.
+The script is going to count the number of UMIs linked to an antiobdy from your CITE-Seq experiment. PCR replicates are not counted multiple times.
 
 Please use the `-n` option on a few reads before running the whole data. You can check that your REGEX is working properly.
 
@@ -31,11 +32,11 @@ You can find a description of each option bellow.
 
 `-R2 READ2_PATH, --read2 READ2_PATH`
 
-[Required] The path to the csv file containing the TAGS barcodes as well as their respective names.
+[Required] The path to the csv file containing the antibody barcodes as well as their respective names.
                  
 `-t TAGS, --tags TAGS`
 
-Example of TAG file structure:
+Example of antibody file structure:
 ```                        
 ATGCGA,First_tag_name
 GTCATG,Second_tag_name
@@ -71,11 +72,11 @@ Barcodes from 1 to 16 and UMI from 17 to 26, then this is the input you need:
 ### FILTERING
 
 
-Filtering for structure of the TAGS as well as maximum hamming distance.
+Filtering for structure of the antibody barcode as well as maximum hamming distance.
 
 `-tr TAG_REGEX, --TAG_regex TAG_REGEX`
 
-[Required] The regex that will be used to validate a tag structure. Must be given in regex syntax.
+[Required] The regex that will be used to validate a antibody barcode structure. Must be given in regex syntax.
 
 Example:
 `"^[ATGC]{6}[TGC][A]{6,}"`
@@ -84,17 +85,17 @@ This will look at Read2 and look for this following structure:
 
 `^` Start of the read.
 
-`[ATGC]{6}` Look for any 6 base sequence that have an A, T, C or G. This will be the TAG barcoding
+`[ATGC]{6}` Look for any 6 base sequence that have an A, T, C or G. This will be the antibody barcoding
 
 `[TGC]` Look for one base of T, G or C. This base is important because it ensures we don't have the start of the polyA tail
 
-`[A]{7,}` Look for a sequence of 7 or more of base A. This is the polyA tail that we expect at the end of the TAG.
+`[A]{7,}` Look for a sequence of 7 or more of base A. This is the polyA tail that we expect at the end of the antibody barcode.
 
 `-hd HAMMING_THRESH, --hamming-distance HAMMING_THRESH`
-Maximum hamming distance allowed. This allows to catch TAG that might have `HAMMING_THRESH` error compared to the real read.
+Maximum hamming distance allowed. This allows to catch antibody barcode that might have `HAMMING_THRESH` error compared to the real read.
 Example:
 
-If we have this kind of TAG barcode:
+If we have this kind of antibody barcode barcode:
 
 `ATGCCAG`
 
@@ -102,7 +103,7 @@ The script will be looking for ATGCCAGAAAAAAA--A
 
 A `HAMMING_TRESH` of 1 will allow barcodes such as `ATGTCAG`, having one mismatch to be counted as valid.
 
-There is a sanity check when for the `HAMMING_TRESH` value chosen to be sure you are not allowing too many mismatches and confuse your TAGS. This is only the case on TAGS. Mismatches on cell or UMI barcodes are discarded.
+There is a sanity check when for the `HAMMING_TRESH` value chosen to be sure you are not allowing too many mismatches and confuse your antibody barcodes. Mismatches on cell or UMI barcodes are discarded.
 
 
 ### OUTPUT
@@ -127,7 +128,7 @@ Path to the result matrix.
 
 `-o OUTFILE, --output OUTFILE`
 
-Cell barcodes as columns and tags as rows.
+Cell barcodes as columns and antibody barcodes as rows.
 
 
 ### OPTIONAL

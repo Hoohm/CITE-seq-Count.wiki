@@ -24,17 +24,17 @@ You can find a description of each option bellow.
 ### INPUT
 
 
-[Required] The path of read1 in a gz format.
+[Required] Read1 fastq file location in fastq.gz format. Read 1 typically contains Cell barcode and UMI.
 
-`-R1 READ1_PATH, --read1 READ1_PATH`
+`-R1 READ1_PATH.fastq.gz, --read1 READ1_PATH.fastq.gz`
 
-[Required] The path of read2 in a gz format.
+[Required] Read2 fastq file location in fastq.gz. Read 2 typically contains the Antibody barcode.
 
-`-R2 READ2_PATH, --read2 READ2_PATH`
+`-R2 READ2_PATH.fastq.gz, --read2 READ2_PATH.fastq.gz`
 
 [Required] The path to the csv file containing the antibody barcodes as well as their respective names.
                  
-`-t TAGS, --tags TAGS`
+`-t tags.csv, --tags tags.csv`
 
 Example of antibody file structure:
 ```                        
@@ -47,21 +47,22 @@ GTCATG,Second_tag_name
 
 Positions of the cellular and UMI barcodes.
 
+[Required] First nucleotide of cell barcode in read 1. For Drop-seq and 10x Genomics this is typically 1.
+
 `-cbf CB_FIRST, --cell_barcode_first_base CB_FIRST`
 
-[Required] Postion of the first base of your cell barcode
+[Required] Last nucleotide of the cell barcode in read 1. For 10x Genomics this is typically 16. For Drop-seq this depends on the bead configuration, typically 12.
 
 `-cbl CB_LAST, --cell_barcode_last_base CB_LAST`
 
-[Required] Postion of the last base of your cell barcode
+[Required] First nucleotide of the UMI in read 1. For 10x Genomics this is typically 17. For Drop-seq this is typically 13.
 
 `-umif UMI_FIRST, --umi_first_base UMI_FIRST`
 
-[Required] Postion of the first base of your UMI
+[Required] Last nucleotide of the UMI in read 1. For 10x Genomics this is typically 26. For Drop-seq this is typically 20.
 
 `-umil UMI_LAST, --umi_last_base UMI_LAST`
 
-[Required] Postion of the last base of your UMI
 
 Example:
 Barcodes from 1 to 16 and UMI from 17 to 26, then this is the input you need:
@@ -74,25 +75,29 @@ Barcodes from 1 to 16 and UMI from 17 to 26, then this is the input you need:
 
 Filtering for structure of the antibody barcode as well as maximum hamming distance.
 
+[Required]  Structure of the sequenced antibody-oligo tag in regular expression. This filters potential PCR artifacts (without a polyA tail) from true ADT reads (containing a polyA tail). For 15 nucleotide antibody barcodes and a read 2 of at least 21 nucleotides this would be "^[ATGC]{15}[TGC][A]{6,}"
+
 `-tr TAG_REGEX, --TAG_regex TAG_REGEX`
 
-[Required] The regex that will be used to validate a antibody barcode structure. Must be given in regex syntax.
+
 
 Example:
-`"^[ATGC]{6}[TGC][A]{6,}"`
+`"^[ATGC]{15}[TGC][A]{6,}"`
 
 This will look at Read2 and look for this following structure:
 
 `^` Start of the read.
 
-`[ATGC]{6}` Look for any 6 base sequence that have an A, T, C or G. This will be the antibody barcoding
+`[ATGC]{15}` Look for any 6 base sequence that have an A, T, C or G. This will be the antibody barcoding
 
 `[TGC]` Look for one base of T, G or C. This base is important because it ensures we don't have the start of the polyA tail
 
-`[A]{7,}` Look for a sequence of 7 or more of base A. This is the polyA tail that we expect at the end of the antibody barcode.
+`[A]{6,}` Look for a sequence of 7 or more of base A. This is the polyA tail that we expect at the end of the antibody barcode.
+
+[Required] Maximum hamming distance allowed. This allows to catch antibody barcode that might have `HAMMING_THRESH` error compared to the real read.
 
 `-hd HAMMING_THRESH, --hamming-distance HAMMING_THRESH`
-Maximum hamming distance allowed. This allows to catch antibody barcode that might have `HAMMING_THRESH` error compared to the real read.
+
 Example:
 
 If we have this kind of antibody barcode barcode:
@@ -124,7 +129,7 @@ GCTAGTCAGGAT
 CGACTGCTAACG
 ```
 
-Path to the result matrix.
+[Required] Path to the result matrix.
 
 `-o OUTFILE, --output OUTFILE`
 

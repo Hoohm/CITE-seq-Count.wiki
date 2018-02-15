@@ -88,11 +88,11 @@ This will look at Read2 and look for this following structure:
 
 `^` Start of the read.
 
-`[ATGC]{15}` Look for any 6 base sequence that have an A, T, C or G. This will be the antibody barcoding
+`[ATGC]{15}` Look for any 15 base sequence that have an A, T, C or G. This will be the antibody barcoding
 
 `[TGC]` Look for one base of T, G or C. This base is important because it ensures we don't have the start of the polyA tail
 
-`[A]{6,}` Look for a sequence of 7 or more of base A. This is the polyA tail that we expect at the end of the antibody barcode.
+`[A]{6,}` Look for a sequence of 6 or more of base A. This is the polyA tail that we expect at the end of the antibody barcode.
 
 [Required] Maximum hamming distance allowed. This allows to catch antibody barcode that might have `HAMMING_THRESH` error compared to the real read.
 
@@ -104,7 +104,7 @@ If we have this kind of antibody barcode barcode:
 
 `ATGCCAG`
 
-The script will be looking for ATGCCAGAAAAAAA--A
+The script will be looking for ATGCCAGAGCTAGCATAAAAAAA--A
 
 A `HAMMING_TRESH` of 1 will allow barcodes such as `ATGTCAG`, having one mismatch to be counted as valid.
 

@@ -118,7 +118,7 @@ Number of expected cells from your run. This will reduce the size of the output 
 
 `-cells CELLS, --expected_cells CELLS`
 
-Path to a txt file containning a whitelist of barcodes with no header.
+OPTIONAL: If you have a whitelist of barcodes produced by the mRNA data, you can use this list to only extract TAGS linked to this list. Path to a txt file containning a whitelist of barcodes with no header.
 
 `-wl WHITELIST, --whitelist WHITELIST`
 

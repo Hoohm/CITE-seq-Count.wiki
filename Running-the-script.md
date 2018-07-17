@@ -5,7 +5,7 @@ Only if you used miniconda for installation: `source activate CITE-seq-Count`
 
 Then run the script:
 
-`python path/to/CITE-seq-Count/CITE-seq-count.py -R1 TAGS_R1.fastq.gz -R2 TAGS_R2.fastq.gz -t TAG_LIST.csv -cbf X1 -cbl X2 -umif Y1 -umil Y2 -tr "REGEX" -hd 1 -o Result.tsv -wl Barcode_whitelist.txt`
+`python path/to/CITE-seq-Count/CITE-seq-count.py -R1 TAGS_R1.fastq.gz -R2 TAGS_R2.fastq.gz -t TAG_LIST.csv -cbf X1 -cbl X2 -umif Y1 -umil Y2 -hd 2 -o Result.tsv -wl Barcode_whitelist.txt`
 
 The script is going to count the number of UMIs linked to an antiobdy from your CITE-Seq experiment. PCR replicates are not counted multiple times.
 
@@ -40,6 +40,8 @@ Example of antibody file structure:
 ```                        
 ATGCGA,First_tag_name
 GTCATG,Second_tag_name
+GCTAGTCGTACGA,Third_tag_name
+GCTAGGTGTCGTA,Forth_tag_name
 ```
 
 
@@ -75,7 +77,7 @@ Barcodes from 1 to 16 and UMI from 17 to 26, then this is the input you need:
 
 Filtering for structure of the antibody barcode as well as maximum hamming distance.
 
-[Required]  Structure of the sequenced antibody-oligo tag in regular expression. This filters potential PCR artifacts (without a polyA tail) from true ADT reads (containing a polyA tail). For 15 nucleotide antibody barcodes and a read 2 of at least 21 nucleotides this would be "^[ATGC]{15}[TGC][A]{6,}"
+[Optional]  Structure of the sequenced antibody-oligo tag in regular expression. This filters potential PCR artifacts (without a polyA tail) from true ADT reads (containing a polyA tail). For 15 nucleotide antibody barcodes and an R2 of at least 21 nucleotides this would be "^[ATGC]{15}[TGC][A]{6,}". Now optional, only for power users.
 
 `-tr TAG_REGEX, --TAG_regex TAG_REGEX`
 
@@ -118,7 +120,7 @@ Number of expected cells from your run. This will reduce the size of the output 
 
 `-cells CELLS, --expected_cells CELLS`
 
-OPTIONAL: If you have a whitelist of barcodes produced by the mRNA data, you can use this list to only extract TAGS linked to this list. Path to a txt file containning a whitelist of barcodes with no header.
+[OPTIONAL] If you have a whitelist of barcodes produced by the mRNA data, you can use this list to only extract TAGS linked to this list. Path to a txt file containning a whitelist of barcodes with no header.
 
 `-wl WHITELIST, --whitelist WHITELIST`
 

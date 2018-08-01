@@ -38,6 +38,7 @@ Without miniconda
 ```
 pip install pandas
 pip install python-levenshtein
+pip install regex
 ```
 
 

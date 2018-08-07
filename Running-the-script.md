@@ -1,17 +1,17 @@
 How to use it
 ---------------------
 
-Only if you used miniconda for installation: `source activate CITE-seq-Count`
 
-Then run the script:
+
+
 
 `python path/to/CITE-seq-Count/CITE-seq-count.py -R1 TAGS_R1.fastq.gz -R2 TAGS_R2.fastq.gz -t TAG_LIST.csv -cbf X1 -cbl X2 -umif Y1 -umil Y2 -hd 2 -o Result.tsv -wl Barcode_whitelist.txt`
 
 The script is going to count the number of UMIs linked to an antiobdy from your CITE-Seq experiment. PCR replicates are not counted multiple times.
 
-Please use the `-n` option on a few reads before running the whole data. You can check that your REGEX is working properly.
+If you are using the regex, you can check that it's working properly by using the `-n` option. This will run the script on only n reads.
 
-You can always get a quick look at the options running the command `python CITE-seq-Count.py`. This will print to std the list of arguments and their usage.
+You can always get a quick look at the options running the command `CITE-seq-Count`. This will print to std the list of arguments and their usage.
 
 Here is an image quickly explaining the expected structure of read1 and read2 from the sequencer.
 ![Read structure](images/read_scructure.png)
@@ -77,10 +77,9 @@ Barcodes from 1 to 16 and UMI from 17 to 26, then this is the input you need:
 
 Filtering for structure of the antibody barcode as well as maximum hamming distance.
 
-[Optional]  Structure of the sequenced antibody-oligo tag in regular expression. This filters potential PCR artifacts (without a polyA tail) from true ADT reads (containing a polyA tail). For 15 nucleotide antibody barcodes and an R2 of at least 21 nucleotides this would be "^[ATGC]{15}[TGC][A]{6,}". Now optional, only for power users.
+[Optional]  Structure of the sequenced antibody-oligo tag as aregular expression. This filters potential PCR artifacts (without a polyA tail) from true ADT reads (containing a polyA tail). For 15 nucleotide antibody barcodes and an R2 of at least 21 nucleotides this would be "^[ATGC]{15}[TGC][A]{6,}". Now optional, only for power users.
 
 `-tr TAG_REGEX, --TAG_regex TAG_REGEX`
-
 
 
 Example:
@@ -90,11 +89,11 @@ This will look at Read2 and look for this following structure:
 
 `^` Start of the read.
 
-`[ATGC]{15}` Look for any 15 base sequence that have an A, T, C or G. This will be the antibody barcoding
+`[ATGC]{15}` Look for 15 base that have an A, T, C or G. This will be the antibody barcoding
 
-`[TGC]` Look for one base of T, G or C. This base is important because it ensures we don't have the start of the polyA tail
+`[TGC]` Look for one base of T, G or C. This base is important because it ensures we don't have the start of the polyA tail. Not all protocols use this base.
 
-`[A]{6,}` Look for a sequence of 6 or more of base A. This is the polyA tail that we expect at the end of the antibody barcode.
+`[A]{6,}` Look for a sequence of 6 or more of base A. This is the polyA tail that we expect at the end of the antibody barcode. Only for 3prime protocols.
 
 [Required] Maximum hamming distance allowed. This allows to catch antibody barcode that might have `HAMMING_THRESH` error compared to the real read.
 
@@ -120,7 +119,7 @@ Number of expected cells from your run. This will reduce the size of the output 
 
 `-cells CELLS, --expected_cells CELLS`
 
-[OPTIONAL] If you have a whitelist of barcodes produced by the mRNA data, you can use this list to only extract TAGS linked to this list. Path to a txt file containning a whitelist of barcodes with no header.
+[OPTIONAL] If you have a whitelist of barcodes produced by the mRNA data or you are using a well-plate based protocol, you can use this list to only extract TAGS linked to this list. Path to a txt file containning a whitelist of barcodes with no header.
 
 `-wl WHITELIST, --whitelist WHITELIST`
 

@@ -3,8 +3,6 @@ How to use it
 
 
 
-
-
 `CITE-seq-count -R1 TAGS_R1.fastq.gz -R2 TAGS_R2.fastq.gz -t TAG_LIST.csv -cbf X1 -cbl X2 -umif Y1 -umil Y2 -hd 2 -o Result.tsv -wl Barcode_whitelist.txt`
 
 The script is going to count the number of UMIs linked to an antiobdy from your CITE-Seq experiment. PCR replicates are not counted multiple times.
@@ -77,10 +75,29 @@ Barcodes from 1 to 16 and UMI from 17 to 26, then this is the input you need:
 
 Filtering for structure of the antibody barcode as well as maximum hamming distance.
 
-[Optional]  Structure of the sequenced antibody-oligo tag as aregular expression. This filters potential PCR artifacts (without a polyA tail) from true ADT reads (containing a polyA tail). For 15 nucleotide antibody barcodes and an R2 of at least 21 nucleotides this would be "^[ATGC]{15}[TGC][A]{6,}". Now optional, only for power users.
+[Optional] Look for sequences of TAGS in R2 adding a [TGC] + polyA tail. Not suited for 5" sequencing. Is not activated by default.
+
+`-l` or `--legacy`
+
+[Required] Maximum hamming distance allowed. This allows to catch antibody barcode that might have `HAMMING_THRESH` error compared to the real read.
+
+`-hd HAMMING_THRESH, --hamming-distance HAMMING_THRESH`
+
+Example:
+
+If we have this kind of antibody barcode:
+
+`ATGCCAG`
+
+The script will be looking for ATGCCAG in R2
+
+A `HAMMING_TRESH` of 1 will allow barcodes such as `ATGTCAG`, having one mismatch to be counted as valid.
+
+There is a sanity check when for the `HAMMING_TRESH` value chosen to be sure you are not allowing too many mismatches and confuse your antibody barcodes. Mismatches on cell or UMI barcodes are discarded.
+
+[Optional] Structure of the sequenced antibody-oligo tag as aregular expression. This filters potential PCR artifacts (without a polyA tail) from true ADT reads (containing a polyA tail). For 15 nucleotide antibody barcodes and an R2 of at least 21 nucleotides this would be "^[ATGC]{15}[TGC][A]{6,}". Now optional, only for power users.
 
 `-tr TAG_REGEX, --TAG_regex TAG_REGEX`
-
 
 Example:
 `"^[ATGC]{15}[TGC][A]{6,}"`
@@ -95,23 +112,6 @@ This will look at Read2 and look for this following structure:
 
 `[A]{6,}` Look for a sequence of 6 or more of base A. This is the polyA tail that we expect at the end of the antibody barcode. Only for 3prime protocols.
 
-[Required] Maximum hamming distance allowed. This allows to catch antibody barcode that might have `HAMMING_THRESH` error compared to the real read.
-
-`-hd HAMMING_THRESH, --hamming-distance HAMMING_THRESH`
-
-Example:
-
-If we have this kind of antibody barcode barcode:
-
-`ATGCCAG`
-
-The script will be looking for ATGCCAGAGCTAGCATAAAAAAA--A
-
-A `HAMMING_TRESH` of 1 will allow barcodes such as `ATGTCAG`, having one mismatch to be counted as valid.
-
-There is a sanity check when for the `HAMMING_TRESH` value chosen to be sure you are not allowing too many mismatches and confuse your antibody barcodes. Mismatches on cell or UMI barcodes are discarded.
-
-
 ### OUTPUT
 You have to choose either the number of cells you expect or give it a list of cell barcodes to retrieve.
 
@@ -119,7 +119,7 @@ Number of expected cells from your run. This will reduce the size of the output 
 
 `-cells CELLS, --expected_cells CELLS`
 
-[OPTIONAL] If you have a whitelist of barcodes produced by the mRNA data or you are using a well-plate based protocol, you can use this list to only extract TAGS linked to this list. Path to a txt file containning a whitelist of barcodes with no header.
+[OPTIONAL] If you have a whitelist of barcodes produced by the cDNA data, you are using a well-plate based protocol or any known whitelist, you can use this list to only extract TAGS matching those barcodes. Path to a txt file containning a whitelist of barcodes with no header.
 
 `-wl WHITELIST, --whitelist WHITELIST`
 
